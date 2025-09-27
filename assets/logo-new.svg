@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <g fill="#000">
+    <path d="M100 200 L200 200 L200 800 L100 800 Z"/>
+    <path d="M250 200 L350 200 L350 800 L250 800 Z"/>
+    <path d="M400 200 L500 200 L500 450 L400 450 Z"/>
+    <path d="M400 550 L500 550 L500 800 L400 800 Z"/>
+    <path d="M550 200 L650 200 L650 800 L550 800 Z"/>
+    <path d="M700 200 L800 200 L800 800 L700 800 Z"/>
+    <path d="M850 200 L950 200 L950 800 L850 800 Z"/>
+  </g>
+  <path d="M850 50 L900 100 L950 50 L900 0 Z" fill="#000"/>
+</svg>

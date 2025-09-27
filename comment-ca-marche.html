@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Ça Marche - CVProBoost</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2C3E50, #3498DB);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container img {
+            width: 50px;
+            height: auto;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: #2C3E50;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #3498DB;
+        }
+
+        .process-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .process-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 40px;
+            height: calc(100% - 40px);
+            width: 2px;
+            background: #3498DB;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            background: #3498DB;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-right: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content {
+            flex-grow: 1;
+            padding-top: 0.5rem;
+        }
+
+        .step-content h3 {
+            color: #2C3E50;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-content p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .step-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            color: #555;
+        }
+
+        .step-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section {
+            background: #EBF5FB;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #E74C3C;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            background: #C0392B;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .footer {
+            background: #2C3E50;
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #3498DB;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ECF0F1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #3498DB;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ECF0F1;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .process-step {
+                flex-direction: column;
+            }
+
+            .step-number {
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+
+            .process-step:not(:last-child):after {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="assets/logo-new.svg" alt="CVProBoost Logo">
+                <span class="logo-text">CVProBoost</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index-cvproboost.html">Accueil</a>
+                <a href="index-cvproboost.html#services">Services</a>
+                <a href="offres-cv.html">Offres</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="index-cvproboost.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Comment Ça Marche</h1>
+        <p>Découvrez notre processus simple et efficace pour vous aider à obtenir des documents professionnels qui maximisent vos chances de décrocher l'emploi de vos rêves.</p>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Notre Processus en 6 Étapes</h2>
+        
+        <div class="process-container">
+            <!-- Étape 1 -->
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Choisissez votre service</h3>
+                    <p>Parcourez nos différentes offres et sélectionnez celle qui correspond le mieux à vos besoins :</p>
+                    <ul>
+                        <li>Rédaction complète de CV</li>
+                        <li>Optimisation de CV existant</li>
+                        <li>Rédaction de lettre de motivation</li>
+                        <li>Packs combinés (CV + Lettre, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Étape 2 -->
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Passez commande</h3>
+                    <p>Une fois votre service choisi, cliquez sur le bouton "Commander" et procédez au paiement sécurisé via l'une de nos méthodes de paiement acceptées :</p>
+                    <ul>
+                        <li>Airtel Money</li>
+                        <li>Orange Money</li>
+                        <li>M-Pesa</li>
+                        <li>Africa Money</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Étape 3 -->
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Remplissez le questionnaire</h3>
+                    <p>Après confirmation de votre paiement, vous recevrez un questionnaire détaillé à remplir. Cette étape est cruciale car elle nous permet de personnaliser votre document selon :</p>
+                    <ul>
+                        <li>Votre parcours professionnel</li>
+                        <li>Vos formations et compétences</li>
+                        <li>Vos réalisations quantifiables</li>
+                        <li>Le type de poste visé</li>
+                    </ul>
+                    <p>Vous pourrez également télécharger votre CV actuel et les offres d'emploi ciblées si nécessaire.</p>
+                </div>
+            </div>
+
+            <!-- Étape 4 -->
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Nos experts travaillent sur votre document</h3>
+                    <p>Notre équipe d'experts analyse vos informations et rédige votre document en :</p>
+                    <ul>
+                        <li>Mettant en valeur vos compétences clés</li>
+                        <li>Optimisant le contenu pour les ATS (systèmes de suivi des candidatures)</li>
+                        <li>Créant une mise en page professionnelle et attractive</li>
+                        <li>Adaptant le contenu au secteur et au poste visé</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Étape 5 -->
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Recevez votre premier brouillon</h3>
+                    <p>Dans le délai indiqué lors de votre commande, vous recevrez une première version de votre document. Vous pourrez alors :</p>
+                    <ul>
+                        <li>Examiner attentivement le contenu</li>
+                        <li>Demander des modifications si nécessaire (selon le nombre de révisions incluses dans votre offre)</li>
+                        <li>Valider le document si vous êtes satisfait</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Étape 6 -->
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Recevez la version finale et commencez à postuler</h3>
+                    <p>Une fois toutes les modifications effectuées et le document validé, vous recevrez :</p>
+                    <ul>
+                        <li>La version finale en format PDF</li>
+                        <li>La version éditable en format Word</li>
+                        <li>Des conseils pour utiliser efficacement votre nouveau document</li>
+                    </ul>
+                    <p>Vous êtes maintenant prêt à postuler avec confiance et à maximiser vos chances de décrocher des entretiens !</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-inner">
+            <h2 class="section-title">Prêt à Booster Votre Carrière ?</h2>
+            <p>Ne laissez pas un CV ou une lettre de motivation médiocre vous priver d'opportunités professionnelles. Nos experts sont prêts à vous aider à créer des documents qui vous démarqueront de la concurrence.</p>
+            <a href="offres-cv.html" class="cta-button">Voir nos offres</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>CVProBoost</h3>
+                <p>Services professionnels de rédaction et d'optimisation de CV et lettres de motivation pour maximiser vos chances de décrocher l'emploi de vos rêves.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Liens Rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="index-cvproboost.html">Accueil</a></li>
+                    <li><a href="offres-cv.html">Offres</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="a-propos.html">À Propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> contact@cvproboost.com</p>
+                <p><i class="fas fa-phone"></i> +243 123 456 789</p>
+                <p><i class="fas fa-clock"></i> Lun-Ven: 9h-18h</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 CVProBoost. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
