@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription</title>
+    <title>Espace Client &amp; Inscription - CVProBoost</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -15,167 +16,402 @@
         body {
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            background: linear-gradient(45deg, #003366, #0066CC);
+            background: linear-gradient(45deg, #2C3E50, #3498DB);
+            padding: 6rem 1rem 3rem;
+        }
+
+        .header {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
         }
 
         .logo-container {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            padding: 1rem;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
         }
 
         .logo-container img {
-            width: 150px;
+            width: 44px;
             height: auto;
-            max-width: 100%;
+            margin-right: 10px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
         }
 
-        @media (max-width: 768px) {
-            .logo-container img {
-                width: 120px;
-            }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
         }
 
-        @media (max-width: 480px) {
-            .logo-container img {
-                width: 100px;
-            }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 0.45rem 0.75rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
         }
 
         .register-container {
             background: white;
             padding: 2rem;
             border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             width: 100%;
-            max-width: 400px;
-            margin: 1rem;
+            max-width: 560px;
         }
 
         h1 {
             text-align: center;
-            color: #333;
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
             margin-bottom: 1.5rem;
         }
 
+        .btn-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.95rem;
+            background: #2C3E50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-google:hover {
+            background: #1e293b;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.75rem;
+        }
+
+        .profile-box {
+            display: none;
+            margin-top: 1.25rem;
+        }
+
+        .profile-box.active {
+            display: block;
+        }
+
         .form-group {
-            margin-bottom: 1rem;
+            margin: 1rem 0;
         }
 
         label {
             display: block;
-            margin-bottom: 0.5rem;
-            color: #555;
+            margin-bottom: 0.4rem;
+            color: #2C3E50;
+            font-weight: 500;
         }
 
         input {
             width: 100%;
-            padding: 0.8rem;
+            padding: 0.75rem;
             border: 1px solid #ddd;
             border-radius: 5px;
             font-size: 1rem;
-            transition: border-color 0.3s;
         }
 
-        input:focus {
-            outline: none;
-            border-color: #0066CC;
-        }
-
-        button {
-            width: 100%;
-            padding: 0.8rem;
-            background: linear-gradient(45deg, #003366, #0066CC);
+        .btn-save {
+            padding: 0.75rem 1.25rem;
+            background: #3498DB;
+            color: white;
             border: none;
             border-radius: 5px;
-            color: white;
-            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: opacity 0.3s;
         }
 
-        button:hover {
-            opacity: 0.9;
+        .section-title {
+            font-size: 1.1rem;
+            color: #2C3E50;
+            margin: 1.5rem 0 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.4rem;
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.92rem;
+        }
+
+        .status-msg {
+            display: none;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .status-msg.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .status-msg.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
         }
 
         .login-link {
             text-align: center;
-            margin-top: 1rem;
+            margin-top: 1.5rem;
         }
 
         .login-link a {
-            color: #2575fc;
+            color: #3498DB;
             text-decoration: none;
+            font-weight: 500;
         }
 
-        .login-link a:hover {
-            text-decoration: underline;
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2C3E50;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.8rem;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
         }
     </style>
 </head>
 <body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index-cvproboost.html" class="logo-container">
+                <img src="assets/logo-new.svg" alt="CVProBoost Logo">
+                <span class="logo-text">CVProBoost</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index-cvproboost.html">Accueil</a>
+                <a href="offres-cv.html">Offres</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="comment-ca-marche.html">Comment ça marche</a>
+                <a href="questionnaire.html">Questionnaire</a>
+            </nav>
+        </div>
+    </header>
+
     <div class="register-container">
-        <h1>Inscription</h1>
-        <form id="registerForm">
-            <div class="form-group">
-                <label for="username">Nom d'utilisateur</label>
-                <input type="text" id="username" name="username" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <div class="form-group">
-                <label for="confirmPassword">Confirmer le mot de passe</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" required>
-            </div>
-            <button type="submit">S'inscrire</button>
-        </form>
+        <h1>Espace Client CVProBoost</h1>
+        <p class="subtitle">Connectez-vous avec votre compte Google pour suivre vos commandes et vos questionnaires CV.</p>
+
+        <div id="register-message" class="status-msg"></div>
+
+        <div id="logged-out-view">
+            <button type="button" class="btn-google" id="google-login-btn">
+                <i class="fab fa-google"></i> S'inscrire / Se connecter avec Google
+            </button>
+        </div>
+
+        <div id="logged-in-view" class="profile-box">
+            <p>Connecté en tant que <strong id="user-name"></strong> (<span id="user-email"></span>)</p>
+
+            <form id="phone-form">
+                <div class="form-group">
+                    <label for="user-phone">Numéro de téléphone (privé)</label>
+                    <input type="tel" id="user-phone" placeholder="+243 ..." required>
+                </div>
+                <button type="submit" class="btn-save">Enregistrer mon numéro</button>
+            </form>
+
+            <h2 class="section-title">Mes commandes récentes</h2>
+            <ul id="orders-list" class="item-list"></ul>
+
+            <h2 class="section-title">Mes questionnaires envoyés</h2>
+            <ul id="questionnaires-list" class="item-list"></ul>
+
+            <button type="button" class="btn-secondary" id="logout-btn">Se déconnecter</button>
+        </div>
+
         <div class="login-link">
-            <a href="index.html">Déjà inscrit ? Connectez-vous</a>
+            <a href="offres-cv.html">Découvrir nos offres</a> · <a href="index-cvproboost.html">Retour à l'accueil</a>
         </div>
     </div>
 
+    <script src="assets/firebase-client.js"></script>
     <script>
-        document.getElementById('registerForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const username = document.getElementById('username').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
 
-            if (password !== confirmPassword) {
-                alert('Les mots de passe ne correspondent pas !');
-                return;
-            }
-            
+        function showMessage(msg, type) {
+            const box = document.getElementById('register-message');
+            box.textContent = msg;
+            box.className = `status-msg ${type}`;
+        }
+
+        const loggedOutView = document.getElementById('logged-out-view');
+        const loggedInView = document.getElementById('logged-in-view');
+
+        async function loadUserDashboard(user) {
+            document.getElementById('user-name').textContent = user.displayName || 'Client';
+            document.getElementById('user-email').textContent = user.email || '';
+
             try {
-                const response = await fetch('http://localhost:3000/api/register', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ username, email, password })
-                });
-
-                const data = await response.json();
-                
-                if (response.ok) {
-                    alert('Inscription réussie !');
-                    window.location.href = 'index.html';
-                } else {
-                    alert('Erreur lors de l\'inscription : ' + data.error);
+                const priv = await window.CVProFirebase.getUserPrivateInfo();
+                if (priv && priv.phone) {
+                    document.getElementById('user-phone').value = priv.phone;
                 }
-            } catch (error) {
-                alert('Erreur de connexion au serveur');
-                console.error('Erreur:', error);
+
+                const orders = await window.CVProFirebase.listMyOrders();
+                const ordersList = document.getElementById('orders-list');
+                ordersList.textContent = '';
+                if (orders.length === 0) {
+                    const empty = document.createElement('li');
+                    empty.className = 'item-card';
+                    empty.textContent = 'Aucune commande pour le moment.';
+                    ordersList.appendChild(empty);
+                } else {
+                    orders.forEach((o) => {
+                        const li = document.createElement('li');
+                        li.className = 'item-card';
+                        li.textContent = `${o.reference} — ${o.serviceId} (${o.amount} ${o.currency}) · Statut : ${o.status}`;
+                        ordersList.appendChild(li);
+                    });
+                }
+
+                const questionnaires = await window.CVProFirebase.listMyQuestionnaires();
+                const qList = document.getElementById('questionnaires-list');
+                qList.textContent = '';
+                if (questionnaires.length === 0) {
+                    const empty = document.createElement('li');
+                    empty.className = 'item-card';
+                    empty.textContent = 'Aucun questionnaire envoyé pour le moment.';
+                    qList.appendChild(empty);
+                } else {
+                    questionnaires.forEach((q) => {
+                        const li = document.createElement('li');
+                        li.className = 'item-card';
+                        li.textContent = `${q.serviceId} — ${q.secteur} (${q.experience})`;
+                        qList.appendChild(li);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
             }
+        }
+
+        window.CVProFirebase.onAuthChange((user) => {
+            if (user) {
+                loggedOutView.style.display = 'none';
+                loggedInView.classList.add('active');
+                loadUserDashboard(user);
+            } else {
+                loggedOutView.style.display = 'block';
+                loggedInView.classList.remove('active');
+            }
+        });
+
+        document.getElementById('google-login-btn').addEventListener('click', async () => {
+            try {
+                await window.CVProFirebase.signInWithGoogle();
+                showMessage('Connexion réussie !', 'success');
+            } catch (err) {
+                showMessage('Connexion Google annulée ou indisponible.', 'error');
+            }
+        });
+
+        document.getElementById('phone-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                await window.CVProFirebase.saveUserPhone(document.getElementById('user-phone').value);
+                showMessage('Numéro de téléphone enregistré.', 'success');
+            } catch (err) {
+                showMessage('Impossible d\'enregistrer le numéro.', 'error');
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await window.CVProFirebase.signOutUser();
+            showMessage('Vous êtes déconnecté.', 'success');
         });
     </script>
 </body>

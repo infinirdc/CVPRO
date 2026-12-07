@@ -23,6 +23,8 @@
             color: white;
             padding: 1rem;
             position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
             z-index: 1000;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -34,17 +36,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
+            text-decoration: none;
+            color: white;
         }
 
         .logo-container img {
-            width: 50px;
+            width: 44px;
             height: auto;
             margin-right: 10px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
         }
 
         .logo-text {
@@ -54,7 +62,8 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
+            align-items: center;
         }
 
         .nav-links a {
@@ -68,9 +77,20 @@
             opacity: 0.8;
         }
 
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 0.45rem 0.75rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
         .page-header {
-            padding: 10rem 2rem 4rem;
-            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            padding: 9rem 2rem 4rem;
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.85)), url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
             background-size: cover;
             background-position: center;
             color: white;
@@ -193,6 +213,14 @@
             margin: 0 auto;
         }
 
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
         .cta-button {
             display: inline-block;
             padding: 1rem 2.5rem;
@@ -204,7 +232,6 @@
             font-size: 1.1rem;
             transition: background 0.3s, transform 0.2s;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-top: 2rem;
         }
 
         .cta-button:hover {
@@ -270,9 +297,33 @@
             color: #ECF0F1;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2C3E50;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.8rem;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.5rem 0;
+                text-align: center;
             }
 
             .process-step {
@@ -294,16 +345,20 @@
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo-container">
+            <a href="index-cvproboost.html" class="logo-container">
                 <img src="assets/logo-new.svg" alt="CVProBoost Logo">
                 <span class="logo-text">CVProBoost</span>
-            </div>
-            <nav class="nav-links">
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
                 <a href="index-cvproboost.html">Accueil</a>
-                <a href="index-cvproboost.html#services">Services</a>
                 <a href="offres-cv.html">Offres</a>
                 <a href="tarifs.html">Tarifs</a>
-                <a href="index-cvproboost.html#contact">Contact</a>
+                <a href="comment-ca-marche.html">Comment ça marche</a>
+                <a href="questionnaire.html">Questionnaire</a>
+                <a href="register.html">Inscription</a>
             </nav>
         </div>
     </header>
@@ -315,9 +370,8 @@
 
     <section class="section">
         <h2 class="section-title">Notre Processus en 6 Étapes</h2>
-        
+
         <div class="process-container">
-            <!-- Étape 1 -->
             <div class="process-step">
                 <div class="step-number">1</div>
                 <div class="step-content">
@@ -332,7 +386,6 @@
                 </div>
             </div>
 
-            <!-- Étape 2 -->
             <div class="process-step">
                 <div class="step-number">2</div>
                 <div class="step-content">
@@ -342,28 +395,26 @@
                         <li>Airtel Money</li>
                         <li>Orange Money</li>
                         <li>M-Pesa</li>
-                        <li>Africa Money</li>
+                        <li>Afri-Money</li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Étape 3 -->
             <div class="process-step">
                 <div class="step-number">3</div>
                 <div class="step-content">
                     <h3>Remplissez le questionnaire</h3>
-                    <p>Après confirmation de votre paiement, vous recevrez un questionnaire détaillé à remplir. Cette étape est cruciale car elle nous permet de personnaliser votre document selon :</p>
+                    <p>Après confirmation de votre paiement, vous accédez à notre questionnaire détaillé. Cette étape est cruciale car elle nous permet de personnaliser votre document selon :</p>
                     <ul>
                         <li>Votre parcours professionnel</li>
                         <li>Vos formations et compétences</li>
                         <li>Vos réalisations quantifiables</li>
                         <li>Le type de poste visé</li>
                     </ul>
-                    <p>Vous pourrez également télécharger votre CV actuel et les offres d'emploi ciblées si nécessaire.</p>
+                    <p>Vous pourrez également joindre votre CV actuel et les offres d'emploi ciblées si nécessaire.</p>
                 </div>
             </div>
 
-            <!-- Étape 4 -->
             <div class="process-step">
                 <div class="step-number">4</div>
                 <div class="step-content">
@@ -378,7 +429,6 @@
                 </div>
             </div>
 
-            <!-- Étape 5 -->
             <div class="process-step">
                 <div class="step-number">5</div>
                 <div class="step-content">
@@ -392,7 +442,6 @@
                 </div>
             </div>
 
-            <!-- Étape 6 -->
             <div class="process-step">
                 <div class="step-number">6</div>
                 <div class="step-content">
@@ -413,7 +462,10 @@
         <div class="cta-inner">
             <h2 class="section-title">Prêt à Booster Votre Carrière ?</h2>
             <p>Ne laissez pas un CV ou une lettre de motivation médiocre vous priver d'opportunités professionnelles. Nos experts sont prêts à vous aider à créer des documents qui vous démarqueront de la concurrence.</p>
-            <a href="offres-cv.html" class="cta-button">Voir nos offres</a>
+            <div class="cta-actions">
+                <a href="offres-cv.html" class="cta-button">Voir nos offres</a>
+                <a href="questionnaire.html" class="cta-button" style="background: #3498DB;">Remplir le questionnaire</a>
+            </div>
         </div>
     </section>
 
@@ -429,6 +481,7 @@
                     <li><a href="index-cvproboost.html">Accueil</a></li>
                     <li><a href="offres-cv.html">Offres</a></li>
                     <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="questionnaire.html">Questionnaire</a></li>
                     <li><a href="faq.html">FAQ</a></li>
                     <li><a href="a-propos.html">À Propos</a></li>
                 </ul>
@@ -441,8 +494,14 @@
             </div>
         </div>
         <div class="copyright">
-            <p>&copy; 2023 CVProBoost. Tous droits réservés.</p>
+            <p>&copy; 2026 CVProBoost. Tous droits réservés.</p>
         </div>
     </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+    </script>
 </body>
 </html>

@@ -17,16 +17,116 @@
             line-height: 1.6;
             color: #333;
             background-color: #f8f9fa;
-            padding: 2rem;
+            padding-top: 5.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2C3E50, #3498DB);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-container img {
+            width: 44px;
+            height: auto;
+            margin-right: 10px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 0.45rem 0.75rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
         }
 
         .container {
             max-width: 800px;
-            margin: 0 auto;
+            margin: 1.5rem auto;
             background: white;
             padding: 2rem;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .journey-step {
+            padding: 0.6rem 0.4rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .journey-step.done {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .journey-step.active {
+            background: #EBF5FB;
+            color: #2C3E50;
+            border: 1px solid #3498DB;
+            font-weight: 700;
         }
 
         h1 {
@@ -35,23 +135,54 @@
             text-align: center;
         }
 
+        .auth-banner {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-google {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 1.15rem;
+            background: #2C3E50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-google:hover {
+            background: #1e293b;
+        }
+
         .service-info {
             background: #EBF5FB;
-            padding: 1rem;
-            border-radius: 5px;
+            padding: 1.25rem;
+            border-radius: 8px;
             margin-bottom: 2rem;
+            border-left: 4px solid #3498DB;
         }
 
         .service-info h2 {
-            color: #3498DB;
+            color: #2C3E50;
             margin-bottom: 0.5rem;
         }
 
         .price {
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: #E74C3C;
-            margin: 1rem 0;
+            margin: 0.75rem 0 0;
         }
 
         .form-group {
@@ -72,20 +203,53 @@
             font-size: 1rem;
         }
 
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
         .payment-methods {
-            margin: 2rem 0;
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
         }
 
         .payment-methods img {
-            max-width: 200px;
-            margin: 1rem 0;
+            max-width: 240px;
+            margin: 0.75rem auto 0;
+            display: block;
+        }
+
+        .alert-box {
+            display: none;
+            padding: 0.9rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+        }
+
+        .alert-box.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .alert-box.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
         }
 
         .btn-submit {
             display: block;
             width: 100%;
             padding: 1rem;
-            background: #3498DB;
+            background: #E74C3C;
             color: white;
             border: none;
             border-radius: 5px;
@@ -96,23 +260,94 @@
         }
 
         .btn-submit:hover {
-            background: #2980B9;
+            background: #C0392B;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2C3E50;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.8rem;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.5rem 0;
+                text-align: center;
+            }
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 1rem;
+            .container {
+                margin: 1rem;
+                padding: 1.25rem;
             }
 
-            .container {
-                padding: 1rem;
+            .form-row,
+            .journey-steps {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index-cvproboost.html" class="logo-container">
+                <img src="assets/logo-new.svg" alt="CVProBoost Logo">
+                <span class="logo-text">CVProBoost</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index-cvproboost.html">Accueil</a>
+                <a href="offres-cv.html">Offres</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="comment-ca-marche.html">Comment ça marche</a>
+                <a href="questionnaire.html">Questionnaire</a>
+                <a href="register.html">Inscription</a>
+            </nav>
+        </div>
+    </header>
+
     <div class="container">
+        <div class="journey-steps">
+            <div class="journey-step done">1. Offre choisie</div>
+            <div class="journey-step active">2. Paiement OPTGateway</div>
+            <div class="journey-step">3. Confirmation</div>
+            <div class="journey-step">4. Questionnaire CV</div>
+        </div>
+
         <h1>Finaliser votre commande</h1>
+
+        <div class="auth-banner">
+            <div id="auth-status-text">Connectez-vous avec Google pour enregistrer et suivre votre commande dans votre espace personnel.</div>
+            <button type="button" class="btn-google" id="google-signin-btn">
+                <i class="fab fa-google"></i> Continuer avec Google
+            </button>
+        </div>
 
         <div class="service-info">
             <h2 id="service-name"></h2>
@@ -120,142 +355,196 @@
             <div class="price" id="service-price"></div>
         </div>
 
+        <div id="payment-alert" class="alert-box"></div>
+
         <form id="payment-form">
             <div class="form-group">
-                <label for="firstname">Prénom</label>
-                <input type="text" id="firstname" name="firstname" required>
-            </div>
-
-            <div class="form-group">
-                <label for="lastname">Nom</label>
-                <input type="text" id="lastname" name="lastname" required>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-
-            <div class="form-group">
-                <label for="phone">Numéro de téléphone</label>
-                <input type="tel" id="phone" name="phone" required>
-            </div>
-
-            <div class="form-group">
-                <label for="method">Méthode de paiement</label>
-                <select id="method" name="method" required>
-                    <option value="">-- Sélectionnez --</option>
-                    <option value="AIRTEL">Airtel Money</option>
-                    <option value="ORANGE">Orange Money</option>
-                    <option value="MPESA">M-Pesa</option>
-                    <option value="AFRIMONEY">Afri-Money</option>
+                <label for="service-select">Service ou Pack sélectionné</label>
+                <select id="service-select" name="service" required>
+                    <option value="redaction-cv">Rédaction Complète de CV — 25.000 FC</option>
+                    <option value="optimisation-cv">Optimisation de CV — 15.000 FC</option>
+                    <option value="lettre-motivation">Lettre de Motivation — 12.000 FC</option>
+                    <option value="pack-essentiel">Pack Essentiel (CV + Lettre) — 30.000 FC</option>
+                    <option value="pack-premium">Pack Premium — 45.000 FC</option>
+                    <option value="pack-express">Pack Express (24-48h) — 40.000 FC</option>
                 </select>
             </div>
 
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="customerName">Nom complet</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="currency">Devise de paiement</label>
+                    <select id="currency" name="currency" required>
+                        <option value="CDF">Francs Congolais (CDF / FC)</option>
+                        <option value="USD">Dollars Américains (USD)</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="payment-methods">
-                <p>Méthodes de paiement acceptées:</p>
-                <img src="assets/gofreshpay-logo.svg" alt="GoFreshPay">
+                <p>Vous serez redirigé vers la page de paiement sécurisée OPTGateway (Mobile Money &amp; Cartes bancaires)</p>
+                <img src="assets/optgateway-logo.svg" alt="OPTGateway">
             </div>
 
             <input type="hidden" id="amount" name="amount">
-            <input type="hidden" id="currency" name="currency" value="CDF">
-            <input type="hidden" id="service" name="service">
 
-            <button type="submit" class="btn-submit">Payer maintenant</button>
+            <button type="submit" class="btn-submit" id="submit-btn">Payer avec OPTGateway</button>
         </form>
     </div>
 
+    <script src="assets/firebase-client.js"></script>
     <script>
-        // Récupérer les paramètres de l'URL
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+
+        const SERVICES = {
+            'redaction-cv': {
+                name: 'Rédaction Complète de CV',
+                description: 'Pour débutants ou changement de carrière (PDF + Word, 2 révisions)',
+                cdf: 25000,
+                usd: 10
+            },
+            'optimisation-cv': {
+                name: 'Optimisation de CV',
+                description: 'Pour améliorer et optimiser un CV existant pour les ATS',
+                cdf: 15000,
+                usd: 6
+            },
+            'lettre-motivation': {
+                name: 'Lettre de Motivation',
+                description: 'Personnalisée pour un poste spécifique (PDF + Word)',
+                cdf: 12000,
+                usd: 5
+            },
+            'pack-essentiel': {
+                name: 'Pack Essentiel',
+                description: 'Rédaction complète de CV + Lettre de motivation personnalisée',
+                cdf: 30000,
+                usd: 12
+            },
+            'pack-premium': {
+                name: 'Pack Premium',
+                description: 'CV FR + EN, Lettre de motivation, LinkedIn & consultation 30 min',
+                cdf: 45000,
+                usd: 18
+            },
+            'pack-express': {
+                name: 'Pack Express',
+                description: 'CV + Lettre de motivation avec livraison prioritaire en 24-48h',
+                cdf: 40000,
+                usd: 16
+            }
+        };
+
         const urlParams = new URLSearchParams(window.location.search);
-        const service = urlParams.get('service');
+        const initialService = SERVICES[urlParams.get('service')] ? urlParams.get('service') : 'optimisation-cv';
 
-        // Définir les informations du service en fonction du paramètre
-        let serviceName, serviceDescription, servicePrice;
+        const serviceSelect = document.getElementById('service-select');
+        const currencySelect = document.getElementById('currency');
+        serviceSelect.value = initialService;
 
-        switch(service) {
-            case 'redaction-cv':
-                serviceName = 'Rédaction Complète de CV';
-                serviceDescription = 'Pour débutants ou changement de carrière';
-                servicePrice = '25.000 FC';
-                document.getElementById('amount').value = 25000;
-                break;
-            case 'optimisation-cv':
-                serviceName = 'Optimisation de CV';
-                serviceDescription = 'Pour améliorer un CV existant';
-                servicePrice = '15.000 FC';
-                document.getElementById('amount').value = 15000;
-                break;
-            case 'lettre-motivation':
-                serviceName = 'Lettre de Motivation';
-                serviceDescription = 'Personnalisée pour un poste spécifique';
-                servicePrice = '12.000 FC';
-                document.getElementById('amount').value = 12000;
-                break;
-            case 'pack-essentiel':
-                serviceName = 'Pack Essentiel';
-                serviceDescription = 'CV + Lettre de motivation';
-                servicePrice = '30.000 FC';
-                document.getElementById('amount').value = 30000;
-                break;
-            case 'pack-premium':
-                serviceName = 'Pack Premium';
-                serviceDescription = 'Solution complète pour votre recherche';
-                servicePrice = '45.000 FC';
-                document.getElementById('amount').value = 45000;
-                break;
-            case 'pack-express':
-                serviceName = 'Pack Express';
-                serviceDescription = 'Pour les candidatures urgentes';
-                servicePrice = '40.000 FC';
-                document.getElementById('amount').value = 40000;
-                break;
-            default:
-                serviceName = 'Service non reconnu';
-                serviceDescription = '';
-                servicePrice = '';
+        function updateServiceSummary() {
+            const key = serviceSelect.value;
+            const info = SERVICES[key] || SERVICES['optimisation-cv'];
+            const currency = currencySelect.value;
+            const amount = currency === 'USD' ? info.usd : info.cdf;
+
+            document.getElementById('service-name').textContent = info.name;
+            document.getElementById('service-description').textContent = info.description;
+            document.getElementById('service-price').textContent = currency === 'USD'
+                ? `${amount} USD`
+                : `${amount.toLocaleString('fr-FR')} FC`;
+            document.getElementById('amount').value = amount;
         }
 
-        // Afficher les informations du service
-        document.getElementById('service-name').textContent = serviceName;
-        document.getElementById('service-description').textContent = serviceDescription;
-        document.getElementById('service-price').textContent = servicePrice;
-        document.getElementById('service').value = service;
+        serviceSelect.addEventListener('change', updateServiceSummary);
+        currencySelect.addEventListener('change', updateServiceSummary);
+        updateServiceSummary();
 
-        // Gérer la soumission du formulaire
+        const authStatusText = document.getElementById('auth-status-text');
+        const googleBtn = document.getElementById('google-signin-btn');
+
+        window.CVProFirebase.onAuthChange((user) => {
+            if (user) {
+                authStatusText.textContent = `Connecté : ${user.displayName || user.email}`;
+                googleBtn.style.display = 'none';
+                const nameInput = document.getElementById('customerName');
+                if (!nameInput.value && user.displayName) {
+                    nameInput.value = user.displayName;
+                }
+            } else {
+                authStatusText.textContent = 'Connectez-vous avec Google pour enregistrer et suivre votre commande.';
+                googleBtn.style.display = 'inline-flex';
+            }
+        });
+
+        googleBtn.addEventListener('click', async () => {
+            try {
+                await window.CVProFirebase.signInWithGoogle();
+            } catch (err) {
+                showAlert('Connexion Google annulée ou indisponible.', 'error');
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('payment-alert');
+            alertBox.textContent = message;
+            alertBox.className = `alert-box ${type}`;
+        }
+
         document.getElementById('payment-form').addEventListener('submit', async function(e) {
             e.preventDefault();
-
-            const formData = {
-                firstname: document.getElementById('firstname').value,
-                lastname: document.getElementById('lastname').value,
-                email: document.getElementById('email').value,
-                customerNumber: document.getElementById('phone').value,
-                method: document.getElementById('method').value,
-                amount: document.getElementById('amount').value,
-                currency: document.getElementById('currency').value
-            };
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Création de la session OPTGateway...';
 
             try {
+                let user = window.CVProFirebase.getCurrentUser();
+                if (!user) {
+                    user = await window.CVProFirebase.signInWithGoogle();
+                }
+
+                const serviceId = serviceSelect.value;
+                const currency = currencySelect.value;
+                const customerName = document.getElementById('customerName').value.trim();
+                const reference = `CVP-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
+
                 const response = await fetch('/api/payment/initiate', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(formData)
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        serviceId,
+                        currency,
+                        reference,
+                        customerName
+                    })
                 });
 
                 const data = await response.json();
-                
-                if (data.success) {
-                    // Rediriger vers la page de confirmation avec l'ID de transaction
-                    window.location.href = `confirmation.html?transactionId=${data.transactionId}`;
-                } else {
-                    alert('Erreur lors du traitement du paiement: ' + (data.error || 'Erreur inconnue'));
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || 'Échec de création de session OPTGateway');
                 }
+
+                await window.CVProFirebase.createOrder({
+                    reference: data.reference,
+                    serviceId,
+                    customerName,
+                    amount: data.amount,
+                    currency: data.currency,
+                    checkoutUrl: data.checkoutUrl
+                });
+
+                window.location.href = data.checkoutUrl;
             } catch (error) {
                 console.error('Erreur:', error);
-                alert('Une erreur est survenue lors du traitement de votre paiement');
+                showAlert(error.message || 'Une erreur est survenue lors du paiement.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Payer avec OPTGateway';
             }
         });
     </script>

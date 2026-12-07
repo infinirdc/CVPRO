@@ -1,17 +1,26 @@
 {
-  "name": "snake",
+  "name": "cvproboost",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "esbuild src/firebase.ts --bundle --format=iife --outfile=assets/firebase-client.js --minify && node -c server.js && node -c optgateway.js",
+    "lint": "npx eslint firestore.rules && node -c server.js && node -c optgateway.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "CVProBoost - Services professionnels de rédaction et d'optimisation de CV et lettres de motivation",
   "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "axios": "^1.22.0",
     "cors": "^2.8.5",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
     "express": "^5.1.0",
-    "mongoose": "^8.13.2"
+    "firebase": "^13.4.0",
+    "typescript": "^7.0.2"
   }
 }

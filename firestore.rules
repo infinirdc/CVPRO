@@ -1,0 +1,224 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'marumeandi@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(ownerUid) {
+      return isVerifiedUser() && request.auth.uid == ownerUid;
+    }
+
+    function isValidService(serviceCode) {
+      return serviceCode in [
+        'redaction-cv',
+        'optimisation-cv',
+        'lettre-motivation',
+        'pack-essentiel',
+        'pack-premium',
+        'pack-express'
+      ];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role == 'client' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'phone', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'userId', 'reference', 'serviceId', 'customerName',
+        'amount', 'currency', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'reference', 'serviceId', 'customerName',
+        'amount', 'currency', 'status', 'checkoutUrl', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.userId) &&
+      isValidId(data.reference) &&
+      data.reference.size() >= 3 && data.reference.size() <= 80 &&
+      isValidService(data.serviceId) &&
+      data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+      data.amount is number && data.amount > 0 && data.amount <= 10000000 &&
+      data.currency in ['CDF', 'USD'] &&
+      data.status in ['PENDING', 'CONFIRMED', 'COMPLETED', 'FAILED'] &&
+      (!('checkoutUrl' in data) || (data.checkoutUrl is string && data.checkoutUrl.size() <= 500)) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidQuestionnaire(data) {
+      return data.keys().hasAll([
+        'userId', 'name', 'email', 'phone', 'serviceId',
+        'experience', 'secteur', 'objectifs', 'parcours',
+        'formation', 'competences', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'orderReference', 'name', 'email', 'phone', 'serviceId',
+        'experience', 'secteur', 'objectifs', 'exigences', 'parcours',
+        'formation', 'competences', 'interets', 'commentaires',
+        'cvFileName', 'offreFileName', 'createdAt'
+      ]) &&
+      isValidId(data.userId) &&
+      (!('orderReference' in data) || (data.orderReference is string && data.orderReference.size() <= 80)) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+      data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 40 &&
+      isValidService(data.serviceId) &&
+      data.experience in ['debutant', 'intermediaire', 'senior'] &&
+      data.secteur is string && data.secteur.size() >= 1 && data.secteur.size() <= 150 &&
+      data.objectifs is string && data.objectifs.size() >= 1 && data.objectifs.size() <= 3000 &&
+      (!('exigences' in data) || (data.exigences is string && data.exigences.size() <= 3000)) &&
+      data.parcours is string && data.parcours.size() >= 1 && data.parcours.size() <= 8000 &&
+      data.formation is string && data.formation.size() >= 1 && data.formation.size() <= 4000 &&
+      data.competences is string && data.competences.size() >= 1 && data.competences.size() <= 4000 &&
+      (!('interets' in data) || (data.interets is string && data.interets.size() <= 2000)) &&
+      (!('commentaires' in data) || (data.commentaires is string && data.commentaires.size() <= 3000)) &&
+      (!('cvFileName' in data) || (data.cvFileName is string && data.cvFileName.size() <= 255)) &&
+      (!('offreFileName' in data) || (data.offreFileName is string && data.offreFileName.size() <= 255)) &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Connection check document (read-only ping)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admins collection (admin-only read)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // Public User Profiles (No PII stored here)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        (isOwner(userId) || isAdmin()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // Isolated Private PII Subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) &&
+          isValidId(docId) &&
+          isOwner(userId) &&
+          isValidUserPrivateInfo(incoming(), userId) &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) &&
+          isValidId(docId) &&
+          isOwner(userId) &&
+          isValidUserPrivateInfo(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+    }
+
+    // Orders (Owner-scoped + Admin)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(orderId) &&
+        isVerifiedUser() &&
+        isValidOrder(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'PENDING' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId) &&
+        isVerifiedUser() &&
+        isValidOrder(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().reference == existing().reference &&
+        incoming().serviceId == existing().serviceId &&
+        incoming().amount == existing().amount &&
+        incoming().currency == existing().currency &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(existing().userId) &&
+            existing().status != 'COMPLETED' &&
+            incoming().status in ['CONFIRMED', 'COMPLETED', 'FAILED'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // Questionnaires (Owner-scoped PII + Admin)
+    match /questionnaires/{questionnaireId} {
+      allow get: if isValidId(questionnaireId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(questionnaireId) &&
+        isVerifiedUser() &&
+        isValidQuestionnaire(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(questionnaireId) && isAdmin() && isValidQuestionnaire(incoming());
+      allow delete: if isValidId(questionnaireId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - CVProBoost</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2C3E50, #3498DB);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-container img {
+            width: 44px;
+            height: auto;
+            margin-right: 10px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 0.45rem 0.75rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .page-header {
+            padding: 9rem 2rem 4rem;
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.85));
+            color: white;
+            text-align: center;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-item h3 {
+            color: #2C3E50;
+            margin-bottom: 0.6rem;
+        }
+
+        .cta-box {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #E74C3C;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #2C3E50;
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2C3E50;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.8rem;
+                border-radius: 0 0 8px 8px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index-cvproboost.html" class="logo-container">
+                <img src="assets/logo-new.svg" alt="CVProBoost Logo">
+                <span class="logo-text">CVProBoost</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index-cvproboost.html">Accueil</a>
+                <a href="offres-cv.html">Offres</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="comment-ca-marche.html">Comment ça marche</a>
+                <a href="questionnaire.html">Questionnaire</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Questions Fréquentes (FAQ)</h1>
+        <p>Tout ce que vous devez savoir avant de commander votre CV ou lettre de motivation.</p>
+    </section>
+
+    <section class="section">
+        <div class="faq-item">
+            <h3>Quels sont vos délais de livraison ?</h3>
+            <p>Selon l'offre choisie, le premier brouillon est livré entre 24-48 heures (Pack Express) et 3 à 7 jours ouvrables.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Combien de révisions sont incluses ?</h3>
+            <p>Chaque service inclut entre 1 et 3 révisions gratuites pour affiner votre document jusqu'à votre validation.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Quels formats de fichiers recevrai-je ?</h3>
+            <p>Vous recevez systématiquement votre document en PDF (prêt à envoyer) et en Word (.docx, modifiable).</p>
+        </div>
+        <div class="faq-item">
+            <h3>Comment assurez-vous l'optimisation pour les ATS ?</h3>
+            <p>Nous structurons les rubriques et intégrons les mots-clés stratégiques de votre secteur pour passer efficacement les filtres automatiques des recruteurs.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Mes données personnelles sont-elles confidentielles ?</h3>
+            <p>Oui. Toutes les informations transmises via le questionnaire servent uniquement à la rédaction de vos documents.</p>
+        </div>
+
+        <div class="cta-box">
+            <a href="offres-cv.html" class="cta-button">Voir nos offres et commander</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 CVProBoost. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

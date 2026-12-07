@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil public de l'utilisateur authentifié CVProBoost",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifiant Firebase Auth de l'utilisateur"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nom affiché de l'utilisateur"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client"],
+          "description": "Rôle de l'utilisateur (client uniquement à la création)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Informations personnelles isolées (email et téléphone)",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Commande CVProBoost liée à une session de paiement OPTGateway",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceId": {
+          "type": "string",
+          "enum": [
+            "redaction-cv",
+            "optimisation-cv",
+            "lettre-motivation",
+            "pack-essentiel",
+            "pack-premium",
+            "pack-express"
+          ]
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["CDF", "USD"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CONFIRMED", "COMPLETED", "FAILED"]
+        },
+        "checkoutUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "reference",
+        "serviceId",
+        "customerName",
+        "amount",
+        "currency",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Questionnaire": {
+      "title": "Questionnaire",
+      "description": "Questionnaire détaillé pour la rédaction ou l'optimisation de CV",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderReference": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "serviceId": {
+          "type": "string",
+          "enum": [
+            "redaction-cv",
+            "optimisation-cv",
+            "lettre-motivation",
+            "pack-essentiel",
+            "pack-premium",
+            "pack-express"
+          ]
+        },
+        "experience": {
+          "type": "string",
+          "enum": ["debutant", "intermediaire", "senior"]
+        },
+        "secteur": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "objectifs": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "exigences": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "parcours": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "formation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "competences": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "interets": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "commentaires": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "cvFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "offreFileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "email",
+        "phone",
+        "serviceId",
+        "experience",
+        "secteur",
+        "objectifs",
+        "parcours",
+        "formation",
+        "competences",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil public de l'utilisateur"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Données privées isolées de l'utilisateur (email, téléphone)"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Commandes de services CVProBoost et suivi de paiement OPTGateway"
+    },
+    "/questionnaires/{questionnaireId}": {
+      "schema": { "$ref": "#/entities/Questionnaire" },
+      "description": "Questionnaires clients pour la rédaction de CV et lettres de motivation"
+    }
+  }
+}

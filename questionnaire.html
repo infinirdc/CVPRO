@@ -16,29 +16,171 @@
         body {
             line-height: 1.6;
             color: #333;
-            background-color: #f8f9fa;
-            padding: 2rem;
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding-top: 5.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #2C3E50, #3498DB);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-container img {
+            width: 44px;
+            height: auto;
+            margin-right: 10px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 0.45rem 0.75rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
         }
 
         .container {
             max-width: 800px;
-            margin: 0 auto;
+            margin: 1.5rem auto;
             background: white;
             padding: 2rem;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
         }
 
-        .container:hover {
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+            text-align: center;
+        }
+
+        .journey-step {
+            padding: 0.6rem 0.4rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .journey-step.done {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .journey-step.active {
+            background: #EBF5FB;
+            color: #2C3E50;
+            border: 1px solid #3498DB;
+            font-weight: 700;
+        }
+
+        .auth-banner {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-google {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 1.15rem;
+            background: #2C3E50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         h1 {
             color: #2C3E50;
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.75rem;
             text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #3498DB;
+            transition: width 0.3s ease, background-color 0.3s ease;
         }
 
         .form-group {
@@ -49,6 +191,7 @@
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 500;
+            color: #2C3E50;
         }
 
         input, select, textarea {
@@ -71,8 +214,6 @@
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
         }
 
         .btn-submit:hover {
@@ -80,62 +221,137 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
-        .btn-submit:active {
-            transform: translateY(0);
-        }
-
-        .form-group {
+        .status-panel {
+            display: none;
+            padding: 1.5rem;
+            border-radius: 8px;
             margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeIn 0.5s forwards;
         }
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
+        .status-panel.success {
+            display: block;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .status-panel.error {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .status-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .status-link {
+            display: inline-block;
+            padding: 0.65rem 1.2rem;
+            background: #2C3E50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2C3E50;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.8rem;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.5rem 0;
+                text-align: center;
             }
         }
-
-        .form-group:nth-child(1) { animation-delay: 0.1s; }
-        .form-group:nth-child(2) { animation-delay: 0.2s; }
-        .form-group:nth-child(3) { animation-delay: 0.3s; }
-        .form-group:nth-child(4) { animation-delay: 0.4s; }
-        .form-group:nth-child(5) { animation-delay: 0.5s; }
-        .form-group:nth-child(6) { animation-delay: 0.6s; }
-        .form-group:nth-child(7) { animation-delay: 0.7s; }
-        .form-group:nth-child(8) { animation-delay: 0.8s; }
-        .form-group:nth-child(9) { animation-delay: 0.9s; }
-        .form-group:nth-child(10) { animation-delay: 1.0s; }
-        .form-group:nth-child(11) { animation-delay: 1.1s; }
-        .form-group:nth-child(12) { animation-delay: 1.2s; }
-        .form-group:nth-child(13) { animation-delay: 1.3s; }
-        .form-group:nth-child(14) { animation-delay: 1.4s; }
-        .form-group:nth-child(15) { animation-delay: 1.5s; }
-        .form-group:nth-child(16) { animation-delay: 1.6s; }
-        .form-group:nth-child(17) { animation-delay: 1.7s; }
 
         @media (max-width: 600px) {
-            body {
-                padding: 1rem;
+            .container {
+                margin: 1rem;
+                padding: 1.25rem;
             }
 
-            .container {
-                padding: 1rem;
+            .journey-steps {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index-cvproboost.html" class="logo-container">
+                <img src="assets/logo-new.svg" alt="CVProBoost Logo">
+                <span class="logo-text">CVProBoost</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index-cvproboost.html">Accueil</a>
+                <a href="offres-cv.html">Offres</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="comment-ca-marche.html">Comment ça marche</a>
+                <a href="questionnaire.html">Questionnaire</a>
+                <a href="register.html">Inscription</a>
+            </nav>
+        </div>
+    </header>
+
     <div class="container">
-        <h1 style="background: linear-gradient(to right, #3498DB, #2C3E50); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem;">Formulaire de Collecte d'Informations</h1>
+        <div class="journey-steps">
+            <div class="journey-step done">1. Offre choisie</div>
+            <div class="journey-step done">2. Paiement OPTGateway</div>
+            <div class="journey-step active">3. Questionnaire CV</div>
+            <div class="journey-step">4. Rédaction &amp; Livraison</div>
+        </div>
+
+        <h1>Formulaire de Collecte d'Informations</h1>
+        <p class="subtitle">Plus vos informations sont précises (notamment vos réalisations chiffrées), plus votre CV sera percutant.</p>
+
+        <div class="auth-banner">
+            <div id="auth-status-text">Connectez-vous avec Google pour enregistrer votre questionnaire en toute sécurité.</div>
+            <button type="button" class="btn-google" id="google-signin-btn">
+                <i class="fab fa-google"></i> Continuer avec Google
+            </button>
+        </div>
+
         <div class="progress-container">
             <div class="progress-bar" id="progressBar"></div>
         </div>
 
+        <div id="status-panel" class="status-panel"></div>
+
         <form id="questionnaire-form">
+            <div class="form-group">
+                <label for="reference">Référence de commande (optionnel)</label>
+                <input type="text" id="reference" name="reference" placeholder="Ex: CVP-123456">
+            </div>
+
             <div class="form-group">
                 <label for="name">Nom complet</label>
                 <input type="text" id="name" name="name" required>
@@ -152,20 +368,21 @@
             </div>
 
             <div class="form-group">
-                <label>Quel service vous intéresse ?</label>
-                <select name="service" required>
+                <label for="service-select">Quel service vous intéresse ?</label>
+                <select id="service-select" name="service" required>
                     <option value="">-- Sélectionnez --</option>
                     <option value="redaction-cv">Rédaction de CV</option>
                     <option value="optimisation-cv">Optimisation de CV</option>
                     <option value="lettre-motivation">Lettre de motivation</option>
                     <option value="pack-essentiel">Pack Essentiel (CV + Lettre)</option>
                     <option value="pack-premium">Pack Premium</option>
+                    <option value="pack-express">Pack Express (24-48h)</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Niveau d'expérience professionnelle</label>
-                <select name="experience" required>
+                <label for="experience">Niveau d'expérience professionnelle</label>
+                <select id="experience" name="experience" required>
                     <option value="">-- Sélectionnez --</option>
                     <option value="debutant">Débutant (moins de 2 ans)</option>
                     <option value="intermediaire">Intermédiaire (2-5 ans)</option>
@@ -174,98 +391,200 @@
             </div>
 
             <div class="form-group">
-                <label>Secteur d'activité</label>
-                <input type="text" name="secteur" required>
+                <label for="secteur">Secteur d'activité</label>
+                <input type="text" id="secteur" name="secteur" placeholder="Ex: Finance, Informatique, Marketing, Logistique..." required>
             </div>
 
             <div class="form-group">
-                <label>Quels sont vos objectifs professionnels ?</label>
-                <textarea name="objectifs" rows="4" required></textarea>
+                <label for="objectifs">Quels sont vos objectifs professionnels ?</label>
+                <textarea id="objectifs" name="objectifs" rows="4" required></textarea>
             </div>
 
             <div class="form-group">
-                <label>Avez-vous des exigences particulières pour votre CV ?</label>
-                <textarea name="exigences" rows="4"></textarea>
+                <label for="exigences">Avez-vous des exigences particulières pour votre CV ?</label>
+                <textarea id="exigences" name="exigences" rows="3"></textarea>
             </div>
 
             <div class="form-group">
-                <label>Parcours professionnel (Entreprises, Postes, Dates, Missions principales, Réalisations quantifiables)</label>
-                <textarea name="parcours" rows="6" required></textarea>
+                <label for="parcours">Parcours professionnel (Entreprises, Postes, Dates, Missions principales, Réalisations quantifiables)</label>
+                <textarea id="parcours" name="parcours" rows="6" required></textarea>
             </div>
 
             <div class="form-group">
-                <label>Formation (Diplômes, Établissements, Dates)</label>
-                <textarea name="formation" rows="4" required></textarea>
+                <label for="formation">Formation (Diplômes, Établissements, Dates)</label>
+                <textarea id="formation" name="formation" rows="4" required></textarea>
             </div>
 
             <div class="form-group">
-                <label>Compétences (Langues, Logiciels, Compétences techniques et comportementales)</label>
-                <textarea name="competences" rows="4" required></textarea>
+                <label for="competences">Compétences (Langues, Logiciels, Compétences techniques et comportementales)</label>
+                <textarea id="competences" name="competences" rows="4" required></textarea>
             </div>
 
             <div class="form-group">
-                <label>Centres d'intérêt / Bénévolat (facultatif)</label>
-                <textarea name="interets" rows="2"></textarea>
+                <label for="interets">Centres d'intérêt / Bénévolat (facultatif)</label>
+                <textarea id="interets" name="interets" rows="2"></textarea>
             </div>
 
             <div class="form-group">
-                <label>Commentaires ou instructions spécifiques</label>
-                <textarea name="commentaires" rows="4"></textarea>
+                <label for="commentaires">Commentaires ou instructions spécifiques</label>
+                <textarea id="commentaires" name="commentaires" rows="3"></textarea>
             </div>
 
             <div class="form-group">
-                <label>Télécharger votre CV actuel (optionnel)</label>
-                <input type="file" name="cv-file" accept=".pdf,.doc,.docx">
+                <label for="cv-file">Joindre votre CV actuel (optionnel)</label>
+                <input type="file" id="cv-file" name="cv-file" accept=".pdf,.doc,.docx">
             </div>
 
             <div class="form-group">
-                <label>Télécharger les offres d'emploi ciblées (optionnel)</label>
-                <input type="file" name="offre-file" accept=".pdf,.doc,.docx">
+                <label for="offre-file">Joindre les offres d'emploi ciblées (optionnel)</label>
+                <input type="file" id="offre-file" name="offre-file" accept=".pdf,.doc,.docx">
             </div>
 
-            <button type="submit" class="btn-submit">Soumettre</button>
+            <button type="submit" class="btn-submit" id="submit-btn">Envoyer mes informations</button>
         </form>
     </div>
 
+    <script src="assets/firebase-client.js"></script>
     <script>
-        document.getElementById('questionnaire-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Animation de succès
-            const submitBtn = document.querySelector('.btn-submit');
-            submitBtn.innerHTML = '<i class="fas fa-check"></i> Envoi réussi !';
-            submitBtn.style.background = '#2ecc71';
-            
-            setTimeout(() => {
-                alert('Merci pour votre participation ! Vos informations ont été enregistrées et seront transmises à notre IA pour la rédaction de votre CV. Nous vous contacterons sous peu.');
-                this.reset();
-                submitBtn.innerHTML = 'Soumettre';
-                submitBtn.style.background = 'linear-gradient(to right, #3498DB, #2C3E50)';
-            }, 1500);
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
         });
 
-        // Suivi de la progression
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramService = urlParams.get('service');
+        const paramRef = urlParams.get('reference');
+        if (paramService) {
+            const select = document.getElementById('service-select');
+            if ([...select.options].some(opt => opt.value === paramService)) {
+                select.value = paramService;
+            }
+        }
+        if (paramRef) {
+            document.getElementById('reference').value = paramRef;
+        }
+
+        const authStatusText = document.getElementById('auth-status-text');
+        const googleBtn = document.getElementById('google-signin-btn');
+
+        window.CVProFirebase.onAuthChange((user) => {
+            if (user) {
+                authStatusText.textContent = `Connecté : ${user.displayName || user.email}`;
+                googleBtn.style.display = 'none';
+                if (!document.getElementById('name').value && user.displayName) {
+                    document.getElementById('name').value = user.displayName;
+                }
+                if (!document.getElementById('email').value && user.email) {
+                    document.getElementById('email').value = user.email;
+                }
+            } else {
+                authStatusText.textContent = 'Connectez-vous avec Google pour enregistrer votre questionnaire en toute sécurité.';
+                googleBtn.style.display = 'inline-flex';
+            }
+        });
+
+        googleBtn.addEventListener('click', async () => {
+            try {
+                await window.CVProFirebase.signInWithGoogle();
+            } catch (_) {
+                showStatusError('Connexion Google annulée ou indisponible.');
+            }
+        });
+
         const form = document.getElementById('questionnaire-form');
         const inputs = form.querySelectorAll('input, select, textarea');
         const progressBar = document.getElementById('progressBar');
-        
+
         inputs.forEach(input => {
             input.addEventListener('input', updateProgress);
+            input.addEventListener('change', updateProgress);
         });
 
         function updateProgress() {
-            const filledInputs = Array.from(inputs).filter(input => {
-                if (input.type === 'checkbox' || input.type === 'radio') {
-                    return input.checked;
-                } else {
-                    return input.value.trim() !== '';
-                }
-            }).length;
-            
+            const filledInputs = Array.from(inputs).filter(input => input.value.trim() !== '').length;
             const progress = (filledInputs / inputs.length) * 100;
             progressBar.style.width = `${progress}%`;
             progressBar.style.backgroundColor = progress >= 100 ? '#2ecc71' : '#3498DB';
         }
+        updateProgress();
+
+        function showStatusError(msg) {
+            const statusPanel = document.getElementById('status-panel');
+            statusPanel.className = 'status-panel error';
+            statusPanel.textContent = msg;
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            const statusPanel = document.getElementById('status-panel');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+            try {
+                let user = window.CVProFirebase.getCurrentUser();
+                if (!user) {
+                    user = await window.CVProFirebase.signInWithGoogle();
+                }
+
+                const cvFile = document.getElementById('cv-file').files[0];
+                const offreFile = document.getElementById('offre-file').files[0];
+
+                const docId = await window.CVProFirebase.submitQuestionnaire({
+                    orderReference: document.getElementById('reference').value,
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    serviceId: document.getElementById('service-select').value,
+                    experience: document.getElementById('experience').value,
+                    secteur: document.getElementById('secteur').value,
+                    objectifs: document.getElementById('objectifs').value,
+                    exigences: document.getElementById('exigences').value,
+                    parcours: document.getElementById('parcours').value,
+                    formation: document.getElementById('formation').value,
+                    competences: document.getElementById('competences').value,
+                    interets: document.getElementById('interets').value,
+                    commentaires: document.getElementById('commentaires').value,
+                    cvFileName: cvFile ? cvFile.name : '',
+                    offreFileName: offreFile ? offreFile.name : ''
+                });
+
+                statusPanel.className = 'status-panel success';
+                statusPanel.textContent = '';
+
+                const title = document.createElement('h3');
+                title.textContent = 'Merci ! Vos informations ont bien été enregistrées.';
+                const desc = document.createElement('p');
+                desc.textContent = `Dossier enregistré dans Firestore sous la référence ${docId}. Notre équipe prépare votre premier brouillon dans le délai prévu.`;
+
+                const actions = document.createElement('div');
+                actions.className = 'status-actions';
+                const homeLink = document.createElement('a');
+                homeLink.href = 'index-cvproboost.html';
+                homeLink.className = 'status-link';
+                homeLink.textContent = 'Retour à l\'accueil';
+                const offersLink = document.createElement('a');
+                offersLink.href = 'offres-cv.html';
+                offersLink.className = 'status-link';
+                offersLink.style.background = '#3498DB';
+                offersLink.textContent = 'Voir nos autres services';
+
+                actions.appendChild(homeLink);
+                actions.appendChild(offersLink);
+                statusPanel.appendChild(title);
+                statusPanel.appendChild(desc);
+                statusPanel.appendChild(actions);
+
+                form.reset();
+                updateProgress();
+                statusPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (error) {
+                console.error('Erreur:', error);
+                showStatusError('Impossible d\'enregistrer le questionnaire. Veuillez vérifier votre connexion Google et réessayer.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Envoyer mes informations';
+            }
+        });
     </script>
 </body>
 </html>
