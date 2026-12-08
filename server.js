@@ -120,7 +120,9 @@ app.post('/api/payment/initiate', async (req, res) => {
             amount: String(authoritativeAmount),
             currency: safeCurrency,
             reference: safeReference,
-            return_url: returnUrl
+            return_url: returnUrl,
+            description: `CVProBoost — ${serviceInfo.name}`,
+            methods: ['illicocash', 'mobile_money', 'card']
         });
 
         paymentEvents.set(safeReference, {
@@ -146,8 +148,14 @@ app.post('/api/payment/initiate', async (req, res) => {
             simulated: Boolean(session.simulated)
         });
     } catch (error) {
-        console.error('Erreur initiation OPTGateway:', error.message);
-        return res.status(500).json({ error: 'Impossible d\'initier la session de paiement OPTGateway.' });
+        const apiError = error.response?.data?.error?.message || error.response?.data?.message || error.message;
+        console.error('Erreur initiation OPTGateway:', {
+            url: error.config?.url || optg.baseUrl,
+            status: error.response?.status,
+            data: error.response?.data,
+            message: error.message
+        });
+        return res.status(500).json({ error: `Impossible d'initier la session de paiement OPTGateway (${apiError}).` });
     }
 });
 

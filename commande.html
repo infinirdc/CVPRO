@@ -539,7 +539,57 @@
                     checkoutUrl: data.checkoutUrl
                 });
 
-                window.location.href = data.checkoutUrl;
+                if (data.simulated || window.self === window.top) {
+                    window.location.href = data.checkoutUrl;
+                    return;
+                }
+
+                // OPTGateway bloque l'affichage en iframe (X-Frame-Options: DENY) :
+                // proposer un bouton d'ouverture directe tout en conservant l'état de la commande.
+                const alertBox = document.getElementById('payment-alert');
+                alertBox.className = 'alert-box success';
+                alertBox.textContent = '';
+
+                const msg = document.createElement('p');
+                msg.textContent = `Session de paiement ${data.reference} créée (${data.amount} ${data.currency}). Cliquez ci-dessous pour régler sur OPTGateway :`;
+                msg.style.marginBottom = '0.75rem';
+
+                const safeCheckoutUrl = (() => {
+                    try {
+                        const parsed = new URL(data.checkoutUrl, window.location.origin);
+                        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '#';
+                    } catch (_) {
+                        return '#';
+                    }
+                })();
+
+                const linkBtn = document.createElement('a');
+                linkBtn.href = safeCheckoutUrl;
+                linkBtn.target = '_blank';
+                linkBtn.rel = 'noopener noreferrer';
+                linkBtn.textContent = 'Payer maintenant sur OPTGateway →';
+                linkBtn.style.display = 'inline-block';
+                linkBtn.style.padding = '0.75rem 1.25rem';
+                linkBtn.style.background = '#2C3E50';
+                linkBtn.style.color = '#ffffff';
+                linkBtn.style.borderRadius = '5px';
+                linkBtn.style.textDecoration = 'none';
+                linkBtn.style.fontWeight = 'bold';
+
+                const confirmLink = document.createElement('a');
+                confirmLink.href = `confirmation.html?reference=${encodeURIComponent(data.reference)}&service=${encodeURIComponent(serviceId)}`;
+                confirmLink.textContent = 'Vérifier mon paiement / Passer au questionnaire →';
+                confirmLink.style.display = 'block';
+                confirmLink.style.marginTop = '0.75rem';
+                confirmLink.style.color = '#065f46';
+                confirmLink.style.fontWeight = '600';
+
+                alertBox.appendChild(msg);
+                alertBox.appendChild(linkBtn);
+                alertBox.appendChild(confirmLink);
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Payer avec OPTGateway';
             } catch (error) {
                 console.error('Erreur:', error);
                 showAlert(error.message || 'Une erreur est survenue lors du paiement.', 'error');
